@@ -2,15 +2,23 @@ from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, fil
 from telegram.ext import ContextTypes
 from telegram import Update
 
-from stam import OPENROUTER_API_KEY, TELEGRAM_BOT_TOKEN, FIRECRAWL_API_KEY ,OPENROUTER_API_BASE
+import os
 import logging
-import yaml
+
+# API keys are read from environment variables (see README, "Setup", step 4).
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+OPENROUTER_API_BASE = os.getenv("OPENROUTER_API_BASE", "https://openrouter.ai/api/v1")
+FIRECRAWL_API_KEY = os.getenv("FIRECRAWL_API_KEY")
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+
+_missing = [name for name, value in [("OPENROUTER_API_KEY", OPENROUTER_API_KEY),
+                                     ("FIRECRAWL_API_KEY", FIRECRAWL_API_KEY),
+                                     ("TELEGRAM_BOT_TOKEN", TELEGRAM_BOT_TOKEN)] if not value]
+if _missing:
+    raise SystemExit(f"Missing environment variables: {', '.join(_missing)}. See README, \"Setup\", step 4.")
 from llm import LanguageModel
 from utils import MyFirecrawlApp
 
-#OPENROUTER_API_KEY= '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'
-#FIRECRAWL_API_KEY='fc-44c360bfd11247abbfa557e04a3862c9'
-#TELEGRAM_BOT_TOKEN='7888400063:AAEm7VyvkmKNxjGJUajEo-knMTbuclzHzF8'
 
 # Set up logging
 logging.basicConfig(
@@ -120,23 +128,21 @@ async def ask_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
 
 
 def main():
-    # Option 1: Load the token from a YAML file
-    yaml_file = 'config.yaml'
-    with open(yaml_file, 'r') as file:
-        config = yaml.safe_load(file)
-    token = config['telegram']['token']
+    # Option 1: Load the token from an environment variable
+    token = TELEGRAM_BOT_TOKEN
 
-    # Option 2: Load the token from a secrets file
-    # from secrets import TELEGRAM_TOKEN
-    # token = TELEGRAM_TOKEN
+    # Option 2: Load the token from a local YAML file (bot/config.yaml is git-ignored)
+    # import yaml
+    # with open('bot/config.yaml', 'r') as file:
+    #     token = yaml.safe_load(file)['telegram']['token']
 
-    # Option 3: Load the token from an environment variable
-    # token = os.getenv('TELEGRAM_TOKEN')
+    # Option 3: Load the token from a secrets file (bot/secrets.py is git-ignored)
+    # from secrets import TELEGRAM_BOT_TOKEN as token
 
     # Option 4: Load tokens from a .env file 
     # from dotenv import load_dotenv
     # load_dotenv()
-    # token = os.getenv('TELEGRAM_TOKEN')
+    # token = os.getenv('TELEGRAM_BOT_TOKEN')
 
 
     app = build_app(token)

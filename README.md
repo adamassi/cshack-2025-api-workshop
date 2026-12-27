@@ -36,6 +36,15 @@ py -3.10 -m venv venv
     pip install -r requirements.txt
     ```
 4. From here it's up to you how to handle your environment variables. In the `app.py` file we show several options for that.
+   The bot needs these values (never commit real values; the bot exits with a message if one is missing):
+
+   | Variable | Required | Purpose |
+   | --- | --- | --- |
+   | `OPENROUTER_API_KEY` | yes | OpenRouter API key for the language model |
+   | `FIRECRAWL_API_KEY` | yes | Firecrawl API key for scraping links |
+   | `TELEGRAM_BOT_TOKEN` | yes | Token of your Telegram bot (from @BotFather) |
+   | `OPENROUTER_API_BASE` | no | OpenRouter API base URL (default `https://openrouter.ai/api/v1`) |
+
    Several options are:
     - Use a `.env` file: 
       - Use the `python-dotenv` package to load environment variables from a `.env` file.
@@ -53,7 +62,7 @@ py -3.10 -m venv venv
       export TELEGRAM_BOT_TOKEN=your_telegram_bot_token
       ```
     - Use a config file:
-      Create a `secrets.py` file in the root directory of the project and add your API keys:
+      Create a `bot/secrets.py` file (git-ignored) and add your API keys:
       ```python
       OPENROUTER_API_KEY = 'your_openrouter_api_key'
       FIRECRAWL_API_KEY = 'your_firecrawl_api_key'

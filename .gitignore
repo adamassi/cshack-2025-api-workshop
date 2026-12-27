@@ -1,7 +1,9 @@
-# Config files
-bot/config.yaml
-bot/secrets.py
-bot/stam.py
+# Config files (local secrets: never commit these)
+config.yaml
+secrets.py
+stam.py
+.env.*
+!.env.example
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

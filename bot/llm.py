@@ -1,7 +1,10 @@
 from openai import OpenAI
 import logging
 from typing import List, Dict, Any, Optional
-from stam import OPENROUTER_API_KEY, OPENROUTER_API_BASE
+import os
+
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+OPENROUTER_API_BASE = os.getenv("OPENROUTER_API_BASE", "https://openrouter.ai/api/v1")
 
 # Set up logging
 logging.basicConfig(
